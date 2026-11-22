@@ -66,6 +66,47 @@ try {
       assert.equal(await themePage.locator('html').getAttribute('data-theme'),changed);
     }finally{await themeContext.close();}
   }
+  // Distinguish browser locale negotiation from actual application translation.
+  const localeMatrix=[];
+  for (const [locale,assessment] of [['en-AU','English baseline; regional formatting untested'],['en-GB','English baseline; regional formatting untested'],['es-MX','Translation not packaged'],['ar-JO','Translation and RTL not packaged'],['ja-JP','Translation not packaged']]) {
+    const localeContext=await browser.newContext({locale,viewport:{width:390,height:844},reducedMotion:'reduce'});
+    try {
+      const visitor=await localeContext.newPage();
+      for (const path of ['', 'recruiters.html', 'architecture.html']) {
+        await visitor.goto(base+path);
+        assert.equal(await visitor.locator('html').getAttribute('lang'),'en');
+        assert.equal(await visitor.evaluate(()=>getComputedStyle(document.documentElement).direction),'ltr');
+      }
+      localeMatrix.push({locale,documentLanguage:'en',documentDirection:'ltr',assessment});
+    } finally { await localeContext.close(); }
+  }
+  const recovery=await browser.newContext({locale:'en-AU',viewport:{width:390,height:844},reducedMotion:'reduce'});
+  let interruptCorpus=true;
+  try {
+    await recovery.route('**/recruiter-evidence.json',route=>interruptCorpus?route.abort():route.continue());
+    const visitor=await recovery.newPage();
+    await visitor.goto(base);
+    await visitor.keyboard.press('Tab');
+    assert.equal(await visitor.evaluate(()=>document.activeElement.textContent.trim()),'Skip to content');
+    await visitor.keyboard.press('Enter');
+    assert.equal(await visitor.evaluate(()=>location.hash),'#main');
+    await visitor.goto(base+'recruiters.html');
+    await visitor.locator('#recruiter-status').filter({hasText:/Search could not load.*reload to try again/}).waitFor();
+    assert(await visitor.locator('#recruiter-submit').isDisabled());
+    assert(await visitor.getByRole('heading',{name:'Skills, technology and evidence'}).isVisible());
+    interruptCorpus=false;
+    await visitor.reload();
+    await visitor.waitForFunction(()=>!document.querySelector('#recruiter-submit').disabled);
+    await visitor.locator('#requirements').focus();
+    await visitor.keyboard.type('Kubernetes');
+    for(let steps=0;steps<6 && await visitor.evaluate(()=>document.activeElement.id)!=='recruiter-submit';steps++) {
+      await visitor.keyboard.press('Tab');
+    }
+    assert.equal(await visitor.evaluate(()=>document.activeElement.id),'recruiter-submit');
+    await visitor.keyboard.press('Enter');
+    assert.match(await visitor.locator('#recruiter-results').innerText(),/Kubernetes/);
+  } finally { await recovery.close(); }
+  console.log(JSON.stringify({localeMatrix,keyboardAndRecovery:'PASS',localizationAcceptance:'BLOCKED: translated locales and Arabic RTL not packaged'}));
   await page.goto(base+'architecture.html');await page.waitForSelector('#scene');
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({result:'PASS',browser:browser.version(),pages:3,widths:[320,390,768,1440],projectCards:10,evidenceSkills:94,paginationRows:121,searchNetworkRequests:0,checks:['project filters','responsive layout','search','unknown input','XSS-safe text','clear','pagination','initial system light/dark','system theme changes','persistent accessible theme switches on both pages','architecture load']}));
