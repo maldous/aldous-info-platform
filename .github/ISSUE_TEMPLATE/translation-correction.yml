@@ -1,0 +1,50 @@
+name: Translation correction
+description: Suggest clearer wording or report a missing translation on the aldous.info portal.
+title: "[Translation]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You need a GitHub account to submit. The issue and your GitHub username will be public.
+        Don't include personal details, contact information, screenshots, or private links.
+        You don't need to know any code or file paths.
+  - type: input
+    id: language-region
+    attributes:
+      label: Language and region
+      description: Write the language name and region if it matters. A language code is optional.
+      placeholder: Arabic (Jordan)
+    validations:
+      required: true
+  - type: input
+    id: wording-location
+    attributes:
+      label: Where did you see the wording?
+      description: Name the page, heading, or button. Use a public page address only if it has no private information.
+      placeholder: Recruiters page, search button
+    validations:
+      required: true
+  - type: input
+    id: current-wording
+    attributes:
+      label: Current wording (optional)
+      description: Copy the public wording, or say it is missing.
+  - type: input
+    id: suggested-wording
+    attributes:
+      label: Suggested wording
+      description: Write the suggested translation in its own script. If you don't have a suggestion, say what is missing or confusing.
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Anything else that would help? (optional)
+      description: Explain the meaning or regional preference without identifying anyone.
+  - type: checkboxes
+    id: public-confirmation
+    attributes:
+      label: Before sharing
+      options:
+        - label: I understand this feedback is public and have not included private information.
+          required: true
