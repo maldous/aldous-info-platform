@@ -16,9 +16,11 @@ try {
   const page=await context.newPage(),errors=[],requests=[];
   page.on('pageerror',e=>errors.push(String(e)));page.on('request',r=>requests.push(r.url()));
   await page.goto(base);assert.equal(await page.title(),'Matthew Aldous · Engineering, architecture & independent projects');
-  assert.equal(await page.locator('[data-category]').count(),11);
+  assert.equal(await page.locator('[data-category]').count(),10);
+  assert.equal(await page.locator('[data-category]').filter({hasText:/lixit/i}).count(),0);
+  assert.equal(await page.getByRole('heading',{name:'Projects',exact:true}).count(),1);
   await page.locator('[data-filter="research"]').click();assert.equal(await page.locator('[data-category]:visible').count(),6);
-  await page.locator('[data-filter="all"]').click();assert.equal(await page.locator('[data-category]:visible').count(),11);
+  await page.locator('[data-filter="all"]').click();assert.equal(await page.locator('[data-category]:visible').count(),10);
   for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:1000});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
   await page.goto(base+'recruiters.html');await page.waitForFunction(()=>!document.querySelector('#recruiter-submit').disabled);
   assert.equal(await page.locator('.recruiter-skill').count(),94);
@@ -66,5 +68,5 @@ try {
   }
   await page.goto(base+'architecture.html');await page.waitForSelector('#scene');
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({result:'PASS',browser:browser.version(),pages:3,widths:[320,390,768,1440],projectCards:11,evidenceSkills:94,paginationRows:121,searchNetworkRequests:0,checks:['project filters','responsive layout','search','unknown input','XSS-safe text','clear','pagination','initial system light/dark','system theme changes','persistent accessible theme switches on both pages','architecture load']}));
+  console.log(JSON.stringify({result:'PASS',browser:browser.version(),pages:3,widths:[320,390,768,1440],projectCards:10,evidenceSkills:94,paginationRows:121,searchNetworkRequests:0,checks:['project filters','responsive layout','search','unknown input','XSS-safe text','clear','pagination','initial system light/dark','system theme changes','persistent accessible theme switches on both pages','architecture load']}));
 } finally {if(browser)await browser.close();server.kill();}
