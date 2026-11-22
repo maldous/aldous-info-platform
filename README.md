@@ -103,11 +103,15 @@ npm run build
 npm run test:browser
 ```
 
-Alternatively use an already installed compatible Chromium without downloading a browser:
+Alternatively use an already installed compatible Chromium instead of running `npx playwright install chromium`. The browser executable does not replace the locked Playwright package or the built site; on a fresh checkout run:
 
 ```sh
+npm ci
+npm run build
 CHROMIUM_PATH=/path/to/chromium npm run test:browser
 ```
+
+Set `CHROMIUM_PATH` to the executable on your own machine. If you already installed the locked packages and built the current checkout, only the last line is needed.
 
 The browser test starts and stops its own loopback server. It covers the homepage, responsive widths, project filters, 94-skill search, unknown terms, inert markup, clear, 121-row pagination, theme changes, architecture loading and zero search-time network requests. Node DOM harness tests are reported separately from actual browser tests.
 
