@@ -12,5 +12,4 @@ effect. Verify the selected live source before changing it.
 
 The public export includes only the application and portable build inputs.
 Private provider bindings, credentials, private logs, internal coordination,
-unpublished assets and hosting archives remain outside this repository. Earlier
-export provenance is retained once in [export history](archive/export-history.md).
+unpublished assets and hosting archives remain outside this repository.

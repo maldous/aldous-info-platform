@@ -92,7 +92,7 @@ a production dependency. Regeneration is optional for running the application.
 ## Tests
 
 See [validation](VALIDATION.md) for current check boundaries. Dated evidence is
-retained in the documentation archive.
+retained in the [project archive](docs/archive/README.md).
 
 ```sh
 npm run lint                   # tracked JavaScript/Python/JSON syntax only; no dependencies
