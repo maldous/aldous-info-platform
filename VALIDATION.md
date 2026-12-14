@@ -9,6 +9,3 @@ Source checks establish only their stated scope. They do not prove a live
 deployment, account access, DNS, TLS, external-site availability or browser
 behavior outside the exercised environment. A deployment requires the existing
 publisher, the current live source and a separately authorised provider action.
-
-Earlier validation observations are retained once in
-[validation history](docs/archive/validation-history.md).
