@@ -7,10 +7,14 @@ The complete static application behind [aldous.info](https://aldous.info): Matth
 - Homepage, all project cards and filters, career history, technical experience, themes and responsive navigation.
 - Recruiter search over 94 cited skills, literal/alias matching, per-line evidence, safe rendering and paginated results.
 - Architecture explorer with chapter navigation, pan/zoom, component and connection detail views, and its diagram-generation inputs.
-- All 52 application files, updated to published version 58, including fonts, images, résumé PDF, styles, JavaScript and JSON.
+- The tracked application files, including fonts, images, résumé PDF, styles,
+  JavaScript and JSON.
 - Current generators, focused tests, clean-build scripts and a per-file SHA-256 snapshot manifest.
 
-The current runtime baseline is published version **58**, Sites source commit `bb8d422dddfdbe7e1a83dd7f700cd35081a9ee03`, synchronized into this repository at `9b891db22df38cc436db4ab3df2859e505e798dc`. It retains the fixed world-map background, Australia-focused mobile crop, persistent light/dark switches and neutral AI-delivery labels. Version 58 removes the Lixit listing. Historical export and validation evidence retains its original version scope. See [export scope](docs/EXPORT_SCOPE.md) and [asset hashes](docs/published-assets.sha256.json).
+The tracked asset manifest identifies the documented application bytes. See the
+[current export scope](docs/EXPORT_SCOPE.md) and
+[asset hashes](docs/published-assets.sha256.json). This public export does not
+prove current live hosting state or publication authority.
 
 ## Quick start
 
@@ -38,7 +42,10 @@ Use HTTP rather than opening files directly: the search page loads its bundled e
 
 See the [public source and interface map](docs/SOURCE_MAP.md) for named module/data boundaries, maintenance entrypoints and scoped verification.
 
-This is a **buildless static web application**, not a hosted AI search service. The historical directory name `dist/` contains the editable, unminified application source. `scripts/build.py` stages an identical copy in ignored `build/`; it performs no code transformation or remote download.
+This is a **buildless static web application**, not a hosted AI search service.
+`dist/` contains the editable, unminified application source.
+`scripts/build.py` stages an identical copy in ignored `build/`; it performs no
+code transformation or remote download.
 
 | Area | Source | Responsibility |
 | --- | --- | --- |
@@ -78,11 +85,14 @@ npm run regenerate
 npm run build
 ```
 
-`generate-graphs.py` and `generate-current-architecture.py` use the retained approved layout; they do not invoke an external service. Generated review geometry is not a production dependency. The export preserves the original runtime files so regeneration is optional for running or deploying this baseline.
+`generate-graphs.py` and `generate-current-architecture.py` use the tracked
+layout; they do not invoke an external service. Generated review geometry is not
+a production dependency. Regeneration is optional for running the application.
 
 ## Tests
 
-The current source includes the corrected Recruiters-page theme switch and neutral AI-delivery labels and asset names. The accepted live deployment is version 58. See `VALIDATION.md` for the scope and dates of recorded checks.
+See [validation](VALIDATION.md) for current check boundaries. Dated evidence is
+retained in the documentation archive.
 
 ```sh
 npm run lint                   # tracked JavaScript/Python/JSON syntax only; no dependencies
@@ -92,7 +102,10 @@ npm test                       # source/static checks, 24 search tests and DOM b
 npm run test:architecture       # geometry, navigation and captured-image checks
 ```
 
-`scripts/check-export.py` verifies all 52 runtime files against the published baseline and checks local asset/module links. When intentionally changing the application, review the changes and update `docs/published-assets.sha256.json` for the new documented baseline. The original version-55 hashes remain in `https://github.com/maldous/aldous-info-platform/blob/a8f2451e66bb9cdda7be2386873a0a2a92d2611a/docs/published-assets.sha256.json`; do not describe altered bytes as version-55 parity.
+`scripts/check-export.py` verifies the tracked application against the documented
+asset manifest and checks local asset/module links. When an authorised change
+updates the documented application, review it and update
+`docs/published-assets.sha256.json` for that selected source.
 
 For real browser checks:
 
@@ -125,12 +138,16 @@ There are no application environment variables or secrets. The local server port
 
 - Badge images use public `img.shields.io` URLs, as on the live site. Internet access is needed for those images; the local application and search corpus are bundled.
 - Public links open separate project sites, GitHub, LinkedIn and articles. This repository does not recreate those other products or their private backends.
-- The Morgan image is an explicitly dated captured screenshot, not a live monitoring feed.
+- The Morgan image is a captured screenshot, not a live monitoring feed.
 - The live host may inject Cloudflare challenge/security scripts. Those host-managed scripts, DNS/TLS and provider configuration are not application source and are not reproduced here.
-- Current runtime files are synchronized to version 58; the search corpus and supporting evidence retain their original snapshot dates. There is no automatic ongoing sync of the live site, résumé or GitHub.
+- This repository does not automatically synchronize the live site, résumé or
+  GitHub. Verify any external information at the time it is used.
 
 ## Rights and public-export boundary
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Publication of this repository does **not** grant a blanket license over photographs, logos, résumé content or third-party artwork. Existing notices and public attributions are retained; the Roboto font license remains in `dist/fonts/Roboto-OFL.txt`. No new broad license has been imposed.
 
-Internal working history, private provenance links, editor credentials, repository history and unrelated historical experiments are excluded. All current published application files and the inputs needed for the included current regeneration commands are retained. The original export changed no live service, account, domain or permission. Version 56 was subsequently published under separate explicit approval; documentation and test maintenance do not redeploy the live site.
+Internal working history, private provenance links, editor credentials, repository
+history and unrelated experiments are excluded. The tracked application files and
+inputs needed for the included regeneration commands are retained. Documentation
+and test maintenance do not redeploy the live site.

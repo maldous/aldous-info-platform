@@ -1,17 +1,15 @@
 # Public source and interface map
 
-This map describes the source at baseline commit
-`239ff5e8bc6e135a109a6102e1ebaecc8bb164e7`, not a live provider inventory.
-It covers the three static pages, their named module/data boundaries and the
-repository's supported maintenance commands. It is not an exhaustive symbol
-index, a new release gate or acceptance of external linked products.
+This map describes the tracked source, not a live provider inventory. It covers
+the three static pages, their named module/data boundaries and the repository's
+supported maintenance commands. It is not an exhaustive symbol index, a new
+release gate or acceptance of external linked products.
 
 For work on this repository, read [AGENTS](../AGENTS.md), the
-[README](../README.md), [export scope](EXPORT_SCOPE.md),
+[README](../README.md), [current export scope](EXPORT_SCOPE.md),
 [notices](../THIRD_PARTY_NOTICES.md) and the
-[controlled publication boundary](PUBLICATION.md). Keep dated accepted evidence
-in its original scope; source integration, build output, live publication and
-rendered behavior are separate results.
+[controlled publication boundary](PUBLICATION.md). Source integration, build
+output, live publication and rendered behavior are separate results.
 
 ## Application surfaces
 
@@ -22,8 +20,8 @@ rendered behavior are separate results.
 | Architecture `/architecture.html` | [architecture.html](../dist/architecture.html), [app.js](../dist/app.js), [capability view](../dist/capability-view.js), [graph navigation](../dist/graph-navigation.js) | Loads operating-model and engineering JSON, renders cumulative capability diagrams, chapter navigation and resource/connection details. |
 | Shared theme | [theme-init.js](../dist/theme-init.js), [theme.js](../dist/theme.js), [brand styles](../dist/brand-theme.css) | Initial system preference and explicit light/dark preference. Only theme preference uses browser local storage; it is separate from pasted recruiter text. |
 
-The editable application is `dist/`, despite that historical name. The published
-baseline manifest lists its 52 files. The application has no backend API,
+The editable application is `dist/`. The asset manifest lists the tracked
+application bytes. The application has no backend API,
 authentication service, database, LLM invocation or production package install.
 HTTP hosting is needed for local JSON fetches. Remote badge images and public
 outbound links remain external dependencies described in the README.
