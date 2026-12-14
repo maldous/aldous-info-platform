@@ -39,10 +39,11 @@ inputs require their applicable source-bound checks.
 ## Two repositories, different purposes
 
 The public export is not the existing Site's authenticated publishing checkout.
-The current documented runtime baseline is Site version 58, source
-`bb8d422dddfdbe7e1a83dd7f700cd35081a9ee03`. Its 52 application files are recorded
-by `docs/published-assets.sha256.json`; a deployment archive also contains the
-owner-specific hosting manifest that this export intentionally omits.
+`docs/published-assets.sha256.json` is the repository's manifest-bound source
+baseline. It does not establish the current live version or a provider binding.
+Read the existing Site source and its current owner before treating a selected
+repository revision as a deployment candidate. A deployment archive may contain
+an owner-specific hosting manifest that this export intentionally omits.
 
 For an update to **the existing aldous.info**:
 
