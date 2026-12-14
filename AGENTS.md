@@ -19,3 +19,8 @@ Use the environment's verified repository-docs-review workflow for documentation
 Select HTML/CSS/JavaScript/Python, format, testing and security skills for the actual boundary. Provider operations use the applicable Cloudflare/Netlify guidance and the existing project configuration; do not migrate CLI families, change credentials or infer permission from a skill. Optional shared tools and disposable documentation indexes are not shipped runtime dependencies or blanket delivery gates. Report missing capabilities narrowly and continue independent authorized work.
 
 Record exact changed paths, source revision, purpose, actual checks and limitations in the existing project issue/handoff. This public repository may contain public-safe Cloudflare/Netlify configuration, domain information, public certificates and deployable assets. Repository presence does not require rendering those materials on the main page. Keep secrets, private Cloudflare/Netlify account details, private logs and raw operational payloads out of public source and served assets. Operational telemetry and shared coordination records belong to their existing private custody, not product source.
+
+## Documentation lookup
+
+Use the [instruction and decision index](docs/agents/index.md) for scoped references.
+All applicable project requirements and holds remain in force.
