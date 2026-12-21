@@ -11,15 +11,18 @@ dist = root / "dist"
 expected = json.loads((root / "docs/published-assets.sha256.json").read_text())
 actual = {str(p.relative_to(dist)): hashlib.sha256(p.read_bytes()).hexdigest()
           for p in sorted(dist.rglob("*")) if p.is_file()}
-assert actual == expected, "Runtime bytes differ from the published snapshot; review and update provenance for intentional edits"
+if actual != expected:
+    raise SystemExit("Runtime bytes differ from the published snapshot; review and update provenance for intentional edits")
 
 def check_reference(base, value):
     parsed = urlsplit(value)
     if parsed.scheme or parsed.netloc or not parsed.path or parsed.path.startswith("data:"):
         return
     local = (dist if parsed.path.startswith("/") else base) / unquote(parsed.path.lstrip("/"))
-    assert local.resolve().is_relative_to(dist.resolve()), value
-    assert local.exists(), str(local.relative_to(dist))
+    if not local.resolve().is_relative_to(dist.resolve()):
+        raise SystemExit(f"Local reference is outside the runtime export: {value}")
+    if not local.exists():
+        raise SystemExit(f"Local reference is missing from the runtime export: {local.relative_to(dist)}")
 
 class Assets(HTMLParser):
     def __init__(self, base):
