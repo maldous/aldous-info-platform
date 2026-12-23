@@ -8,9 +8,16 @@ from urllib.parse import urlsplit, unquote
 
 root = Path(__file__).resolve().parent.parent
 dist = root / "dist"
+dist_resolved = dist.resolve()
 expected = json.loads((root / "docs/published-assets.sha256.json").read_text())
-actual = {str(p.relative_to(dist)): hashlib.sha256(p.read_bytes()).hexdigest()
-          for p in sorted(dist.rglob("*")) if p.is_file()}
+actual = {}
+for path in sorted(dist.rglob("*")):
+    if not path.is_file():
+        continue
+    relative = path.relative_to(dist)
+    if not path.resolve().is_relative_to(dist_resolved):
+        raise SystemExit(f"Runtime file resolves outside the runtime export: {relative}")
+    actual[str(relative)] = hashlib.sha256(path.read_bytes()).hexdigest()
 if actual != expected:
     raise SystemExit("Runtime bytes differ from the published snapshot; review and update provenance for intentional edits")
 

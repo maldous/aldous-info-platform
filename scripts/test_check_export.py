@@ -10,7 +10,7 @@ import unittest
 
 
 class CheckExportTests(unittest.TestCase):
-    def run_checker(self, reference="asset.txt", *, mismatched=False):
+    def run_checker(self, reference="asset.txt", *, mismatched=False, outside_symlink=False):
         script = Path(__file__).with_name("check-export.py")
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -24,7 +24,11 @@ class CheckExportTests(unittest.TestCase):
             }
             for name, content in files.items():
                 (root / "dist" / name).write_bytes(content)
-            (root / "synthetic-external.txt").write_text("synthetic out-of-export asset")
+            external = b"synthetic out-of-export asset"
+            (root / "synthetic-external.txt").write_bytes(external)
+            if outside_symlink:
+                (root / "dist" / "linked.txt").symlink_to(root / "synthetic-external.txt")
+                files["linked.txt"] = external
             manifest = {name: hashlib.sha256(content).hexdigest()
                         for name, content in files.items()}
             if mismatched:
@@ -55,6 +59,12 @@ class CheckExportTests(unittest.TestCase):
     def test_reference_outside_export(self):
         self.assert_rejected_in_both_modes(self.run_checker("../synthetic-external.txt"),
                                            "Local reference is outside the runtime export")
+
+    def test_outside_symlink_rejected(self):
+        self.assert_rejected_in_both_modes(
+            self.run_checker(outside_symlink=True),
+            "Runtime file resolves outside the runtime export",
+        )
 
     def test_missing_local_reference(self):
         self.assert_rejected_in_both_modes(self.run_checker("missing.txt"),
