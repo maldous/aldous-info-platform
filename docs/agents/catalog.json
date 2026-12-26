@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "repository": "maldous/aldous-info-platform",
+  "role": "cloud",
+  "policy": "2.0.1",
+  "boundary": "The static export establishes source scope only. Reconcile ownership and publishing authority before any public effect.",
+  "guides": {
+    "export-scope": "docs/EXPORT_SCOPE.md",
+    "source-map": "docs/SOURCE_MAP.md",
+    "publication": "docs/PUBLICATION.md"
+  }
+}
