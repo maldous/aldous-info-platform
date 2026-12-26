@@ -92,7 +92,7 @@ npm test                       # source/static checks, 24 search tests and DOM b
 npm run test:architecture       # geometry, navigation and captured-image checks
 ```
 
-`scripts/check-export.py` verifies all 52 runtime files against the published baseline and checks local asset/module links. When intentionally changing the application, review the changes and update `docs/published-assets.sha256.json` for the new documented baseline. The original version-55 hashes remain in `https://github.com/maldous/aldous-info-platform/blob/a8f2451e66bb9cdda7be2386873a0a2a92d2611a/docs/published-assets.sha256.json`; do not describe altered bytes as version-55 parity.
+`scripts/check-export.py` verifies the complete editable runtime against `docs/source-assets.sha256.json` and checks local asset/module links. When intentionally changing source, review the changes and update that selected source manifest; it is not evidence of live publication. The historical published manifest remains `docs/published-assets.sha256.json`; use `python3 scripts/check-export.py --published` for explicit parity with that documented baseline, and update it only through the existing confirmed publication custody. The original version-55 hashes remain in `https://github.com/maldous/aldous-info-platform/blob/a8f2451e66bb9cdda7be2386873a0a2a92d2611a/docs/published-assets.sha256.json`; do not describe altered bytes as version-55 parity.
 
 For real browser checks:
 
