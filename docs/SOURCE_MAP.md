@@ -1,7 +1,7 @@
 # Public source and interface map
 
-This map describes the source at baseline commit
-`239ff5e8bc6e135a109a6102e1ebaecc8bb164e7`, not a live provider inventory.
+This map describes the tracked public source in this repository, not a live
+provider inventory.
 It covers the three static pages, their named module/data boundaries and the
 repository's supported maintenance commands. It is not an exhaustive symbol
 index, a new release gate or acceptance of external linked products.
