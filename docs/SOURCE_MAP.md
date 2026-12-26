@@ -84,7 +84,7 @@ not by themselves prove real mobile, keyboard, touch or accessibility behavior.
 | Documentation only | Exact source/diff/link/privacy review; reuse unchanged product evidence. |
 | JavaScript, Python or JSON syntax | Declared `lint` parser boundary and relevant checker contracts; not style, security or rendered acceptance. |
 | Page/matcher behavior | Affected source/search/DOM contracts and, for rendered interactions, actual supported browser checks. |
-| Runtime assets or generated content | Review intended bytes and links; update the documented asset manifest for the selected new baseline rather than claiming old parity. |
+| Runtime assets or generated content | Review intended bytes and links; update the separate selected source manifest (`source-assets.sha256.json`) rather than claiming published parity; preserve the published manifest until confirmed publication. |
 | Geometry/navigation generation | Separate declared architecture workflow and its applicable dependency closure. |
 | Hosting, domain or release inputs | Existing owner/source/artifact/destination binding and native publisher transaction in `PUBLICATION.md`; a local build is not deployment. |
 
