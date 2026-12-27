@@ -1,6 +1,6 @@
 # Instruction and decision index
 
-Scope **maldous/aldous-info-platform** · cloud · UIF 2.0.1 when selected.
+Scope **maldous/aldous-info-platform** · cloud · UIF 2.1.0 when selected.
 
 The static export establishes source scope only. Reconcile ownership and publishing authority before any public effect.
 
