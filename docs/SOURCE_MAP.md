@@ -1,17 +1,16 @@
 # Public source and interface map
 
-This map describes the source at baseline commit
-`239ff5e8bc6e135a109a6102e1ebaecc8bb164e7`, not a live provider inventory.
+This map describes the tracked public source in this repository, not a live
+provider inventory.
 It covers the three static pages, their named module/data boundaries and the
 repository's supported maintenance commands. It is not an exhaustive symbol
 index, a new release gate or acceptance of external linked products.
 
 For work on this repository, read [AGENTS](../AGENTS.md), the
-[README](../README.md), [export scope](EXPORT_SCOPE.md),
+[README](../README.md), [current export scope](EXPORT_SCOPE.md),
 [notices](../THIRD_PARTY_NOTICES.md) and the
-[controlled publication boundary](PUBLICATION.md). Keep dated accepted evidence
-in its original scope; source integration, build output, live publication and
-rendered behavior are separate results.
+[controlled publication boundary](PUBLICATION.md). Source integration, build
+output, live publication and rendered behavior are separate results.
 
 ## Application surfaces
 
@@ -22,8 +21,8 @@ rendered behavior are separate results.
 | Architecture `/architecture.html` | [architecture.html](../dist/architecture.html), [app.js](../dist/app.js), [capability view](../dist/capability-view.js), [graph navigation](../dist/graph-navigation.js) | Loads operating-model and engineering JSON, renders cumulative capability diagrams, chapter navigation and resource/connection details. |
 | Shared theme | [theme-init.js](../dist/theme-init.js), [theme.js](../dist/theme.js), [brand styles](../dist/brand-theme.css) | Initial system preference and explicit light/dark preference. Only theme preference uses browser local storage; it is separate from pasted recruiter text. |
 
-The editable application is `dist/`, despite that historical name. The published
-baseline manifest lists its 52 files. The application has no backend API,
+The editable application is `dist/`. The asset manifest lists the tracked
+application bytes. The application has no backend API,
 authentication service, database, LLM invocation or production package install.
 HTTP hosting is needed for local JSON fetches. Remote badge images and public
 outbound links remain external dependencies described in the README.
@@ -84,7 +83,7 @@ not by themselves prove real mobile, keyboard, touch or accessibility behavior.
 | Documentation only | Exact source/diff/link/privacy review; reuse unchanged product evidence. |
 | JavaScript, Python or JSON syntax | Declared `lint` parser boundary and relevant checker contracts; not style, security or rendered acceptance. |
 | Page/matcher behavior | Affected source/search/DOM contracts and, for rendered interactions, actual supported browser checks. |
-| Runtime assets or generated content | Review intended bytes and links; update the documented asset manifest for the selected new baseline rather than claiming old parity. |
+| Runtime assets or generated content | Review intended bytes and links; update the separate selected source manifest (`source-assets.sha256.json`) rather than claiming published parity; preserve the published manifest until confirmed publication. |
 | Geometry/navigation generation | Separate declared architecture workflow and its applicable dependency closure. |
 | Hosting, domain or release inputs | Existing owner/source/artifact/destination binding and native publisher transaction in `PUBLICATION.md`; a local build is not deployment. |
 

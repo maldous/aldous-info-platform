@@ -1,90 +1,78 @@
 # Documentation inventory and upkeep
 
-This inventory covers the public repository at baseline commit
-`6eec52b7bfe5f884d3a141a4754de59d6b2376ae`. It identifies canonical references
-and maintenance responsibilities; it is not a live infrastructure inventory,
-release approval or a claim that every behavior has been tested.
+Use this guide to find maintained references and keep them aligned with source
+changes. Start with [AGENTS.md](../AGENTS.md) and the
+[instruction and decision index](agents/index.md). Read each document at the
+revision being changed.
 
-At that baseline, Git tracks eight Markdown files. The table below accounts for
-all eight and this new guide. Read documentation at the revision being changed,
-not only from a moving branch or an old exported copy.
-
-## Canonical references and audiences
+## References, audiences and upkeep
 
 | Reference | Audience and purpose | Upkeep boundary |
 | --- | --- | --- |
-| [AGENTS.md](../AGENTS.md) | Agents and maintainers: source identity, applicable checks, rights and publication controls. | Keep operational instructions aligned with actual supported tools; a published instruction is not proof of installation or permission. |
-| [README.md](../README.md) | Users and contributors: application scope, local setup, architecture, commands and independent-fork deployment. | Update affected entrypoints and requirements with their source change. Do not replace owner-publication controls with generic fork instructions. |
-| [SOURCE_MAP.md](SOURCE_MAP.md) | Code maintainers: pages, named browser-module/data contracts, generators and affected verification. | Follow changed producers and consumers; this is an internal interface map, not a separately versioned public SDK. |
-| [PUBLICATION.md](PUBLICATION.md) | Authorized operators: source checks, existing Site lineage, native publisher and original-operation boundaries. | Revalidate the selected destination and publisher before effects. Keep private bindings and receipts outside this public repository. |
-| [EXPORT_SCOPE.md](EXPORT_SCOPE.md) | Reviewers and recreators: current documented baseline, provenance, included scope and exclusions. | Preserve historical version scopes; record a newly selected baseline rather than relabelling old bytes or evidence. |
-| [VALIDATION.md](../VALIDATION.md) | Reviewers: dated checks, failures, browser evidence and their limitations. | Append accurately scoped new evidence when checks are performed. Do not turn an old source/DOM result into fresh browser or live-host acceptance. |
-| [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) | Reusers and maintainers: retained rights and attribution. | Preserve actual notices and selected-material rights. Public source does not confer blanket asset or trademark rights. |
-| [recruiter-data/github-profile.md](../recruiter-data/github-profile.md) | Content maintainers: retained public profile material supporting the evidence snapshot. | Treat this as content, not agent instructions or a live project/service inventory. Historical links and descriptions are not automatic instructions to restore a retired listing. |
-| This guide | Maintainers and reviewers: documentation coverage, change routing and deliberate gaps. | Update when a canonical reference is added, removed or superseded. Do not create a second operational status ledger. |
+| [AGENTS.md](../AGENTS.md) | Agents and maintainers: source identity, checks, rights and publication controls. | Follow current task scope and applicable instructions. Tool availability alone does not establish ownership or publication authority. |
+| [README.md](../README.md) | Users and contributors: application scope, setup, architecture and supported commands. | Update affected entrypoints and prerequisites with their source change. Keep independent-fork instructions separate from existing-site publication. |
+| [Instruction index](agents/index.md) | Agents and reviewers: scoped instruction and decision lookup. | Maintain links when their source changes; consult the linked definitions rather than copying another active policy. |
+| [SOURCE_MAP.md](SOURCE_MAP.md) | Code maintainers: pages, browser modules, data contracts and generation entrypoints. | Follow changed producers, consumers and affected checks. |
+| [PUBLICATION.md](PUBLICATION.md) | Authorized operators: source-check and publication boundaries. | Reconcile the selected destination and current publisher before effects. Keep private bindings and raw receipts in their existing custody. |
+| [EXPORT_SCOPE.md](EXPORT_SCOPE.md) | Reviewers and recreators: the active public-source boundary and exclusions. | Keep selected source scope distinct from historical published bytes and current hosting state. |
+| [VALIDATION.md](../VALIDATION.md) | Reviewers: current check meanings and remaining acceptance boundaries. | Record what the selected checks establish. Source, DOM, browser and live-provider evidence have different scopes. |
+| [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) | Reusers and maintainers: asset rights, licenses and attribution. | Preserve actual notices and selected-material rights; public source does not confer blanket asset or trademark rights. |
+| [Public profile material](../recruiter-data/github-profile.md) | Content maintainers: retained public material supporting the evidence snapshot. | Treat it as content rather than agent instructions or a live project inventory. |
+| [Archive index](archive/README.md) | Reviewers: entrypoint to dated evidence. | Preserve historical scope and consult active references for current requirements. |
+| [Export history](archive/export-history.md) | Reviewers: earlier source and export provenance. | Retain original version/date bindings; historical publication claims do not establish current live state. |
+| [Validation history](archive/validation-history.md) | Reviewers: earlier checks and their limitations. | Preserve failures and acceptance limits without relabelling them as current validation. |
 
-Repository maintainers own these source documents. Individual product content,
-asset rights and live publishing retain the distinct custody described in the
-linked references; documentation ownership does not transfer those authorities.
+Maintainers own these source documents. Documentation changes do not transfer
+asset custody, source integration or live publishing authority. Update this
+inventory when a reference is added, removed or superseded; keep live operational
+status in its existing record.
 
-## Other source-defined documentation contracts
+## Source-defined contracts
 
-These files are authoritative for their actual boundary, even though they are
-not Markdown guides:
-
-- [package.json](../package.json) declares the runnable command names and Node
-  requirement. [package-lock.json](../package-lock.json) pins the optional
-  Playwright development closure. README explains when that closure is needed;
-  ordinary build/source checks do not need it.
-- [requirements-dev.txt](../requirements-dev.txt) pins optional diagram/image
-  tooling. It is not a production dependency list.
-- [published-assets.sha256.json](published-assets.sha256.json) binds the documented
-  52-file runtime snapshot, not DNS, TLS, account configuration or future live
-  changes.
-- [recruiter-data/evidence.json](../recruiter-data/evidence.json) and the retained
-  [technical content](../recruiter-data/technical-experience.html) supply maintained
-  recruiter content. The [matcher](../dist/recruiter-matcher.mjs),
-  [page controller](../dist/recruiters.mjs) and their tests define the consumed
-  validation/rendering behavior. Keep citation limitations and generated outputs
-  aligned rather than maintaining a separate contradictory schema description.
-- [scripts/build.py](../scripts/build.py),
-  [scripts/regenerate.py](../scripts/regenerate.py),
-  [scripts/lint.py](../scripts/lint.py) and
-  [scripts/browser-test.mjs](../scripts/browser-test.mjs) implement distinct
-  staging, generation, syntax and browser workflows. Document their actual
-  behavior and prerequisites, not a generic build framework.
+- [package.json](../package.json) declares command names and the Node requirement.
+  [package-lock.json](../package-lock.json) pins the optional Playwright closure;
+  [requirements-dev.txt](../requirements-dev.txt) pins optional diagram tooling.
+  Follow README for the prerequisites of the selected command.
+- [source-assets.sha256.json](source-assets.sha256.json) binds selected editable
+  source bytes. [published-assets.sha256.json](published-assets.sha256.json)
+  records the separately documented publication baseline. Follow README and
+  PUBLICATION before updating either manifest; neither proves current hosting.
+- [Evidence data](../recruiter-data/evidence.json) and
+  [technical content](../recruiter-data/technical-experience.html) supply recruiter
+  content. The [matcher](../dist/recruiter-matcher.mjs) and
+  [page controller](../dist/recruiters.mjs) define its consumed behavior.
+  Keep citations, limitations and generated outputs aligned with those sources.
+- [Build](../scripts/build.py), [regeneration](../scripts/regenerate.py),
+  [lint](../scripts/lint.py) and [browser checks](../scripts/browser-test.mjs)
+  implement distinct workflows. Document actual behavior and prerequisites,
+  rather than substituting a generic framework or test claim.
 
 ## Change routing and review
 
-1. Identify the exact repository revision and affected source/data boundary in
-   `SOURCE_MAP.md`. Preserve unrelated work and use the existing task-branch and
-   review flow described in `AGENTS.md`.
-2. Read the canonical reference for that boundary. Change documentation alongside
-   the actual command, interface, content or publication-contract change; link
-   to the maintained definition instead of copying a second active specification.
-3. Check relative links, examples, named commands and privacy against the selected
-   source. For a prose-only change, review its exact diff and reuse accepted
-   unchanged product evidence. Source changes need their affected checks;
-   documentation review is not an alternative to testing changed behavior.
-4. Obtain author-distinct review of accuracy, usability, source scope and rights.
-   Record the reviewed revision and unresolved limitations in the existing work
-   record, without embedding private operational evidence here.
-5. Keep source integration, build/check results, packaged versions, deployment
-   and rendered acceptance separate. Follow `PUBLICATION.md` only when a live
-   effect is actually selected and authorized.
+1. Map the requested change to its maintained reference, source and consumers.
+   Use current remote develop and an isolated task branch under the repository's
+   Gitflow. Preserve unrelated work and existing source/publisher reservations.
+2. Update documentation alongside the selected command, interface, content or
+   publication-contract change. Link to canonical definitions instead of
+   maintaining duplicate specifications.
+3. Check the exact diff, relative links, named commands, rights and public-source
+   scope. For prose-only changes, reuse accepted unaffected product evidence.
+   Changed behavior needs its applicable source-bound checks.
+4. Obtain author-distinct review of accuracy, usability and privacy at the exact
+   candidate revision. Carry remaining dependencies to the existing owner and
+   pull request. Follow the current protected integration route.
+5. Record source integration, build/check results, deployment and rendered
+   acceptance separately. Use PUBLICATION when an authorized live effect is
+   actually selected.
 
-## Coverage and deliberate gaps
+## Coverage limits
 
-| Category | Present coverage or disposition |
-| --- | --- |
-| Agent and project instructions | `AGENTS.md` plus README and the source/publication maps. No nested agent file is tracked at the baseline. Environment-owned policy and installed-tool evidence remain separate. |
-| Architecture and code/interface documentation | README and `SOURCE_MAP.md` describe the static pages, internal modules/data and generation entrypoints. No independent backend API or public SDK is declared. There is no separate tracked ADR collection; do not infer undocumented historical decisions from that absence. |
-| Setup, build, checks and regeneration | README, source scripts and pinned optional development files. Syntax, DOM, browser and geometry evidence are deliberately distinct. No new CI system or tool installation is required by this inventory. |
-| Release and provider configuration | `PUBLICATION.md` describes the supported boundary. Original hosting identities, credentials and deployment bindings are deliberately omitted; this export cannot establish a complete live-provider runbook or authorize a replacement Site. |
-| Historical evidence and rights | Export scope, validation, notices and the runtime manifest preserve their stated version/date scope. Wider legacy CV/image provenance and unselected material are not established by this public-source inventory. |
-| Rendered and live acceptance | Existing dated validation is retained. A documentation update does not add fresh mobile, keyboard, accessibility, provider or production evidence. Run the relevant verification only for the selected affected work. |
+README and SOURCE_MAP describe the static pages, internal browser contracts and
+generation inputs. No independent backend API or public SDK is declared.
+A documentation inventory does not establish missing historical design decisions,
+wider unselected-material rights or complete private provider configuration.
 
-These limits apply to their consuming operation. Missing private provider
-bindings do not prevent independent source/documentation maintenance, and a
-complete documentation index does not close wider product or infrastructure
-obligations.
+Use the existing instruction index and archive for their respective purposes.
+A documentation update adds no fresh browser, accessibility, mobile or live-host
+acceptance. Missing provider inputs affect their consuming publication action;
+they do not prevent independent authorized source documentation work.
