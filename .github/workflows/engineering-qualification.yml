@@ -1,0 +1,49 @@
+name: Cloud engineering qualification
+
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  engineering-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      NPM_CONFIG_OFFLINE: "true"
+      NPM_CONFIG_AUDIT: "false"
+      NPM_CONFIG_FUND: "false"
+    steps:
+      - name: Check out the revision under test
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.16.0"
+          package-manager-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.3"
+      - name: Verify revision and tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(node --version)" = v24.16.0
+          test "$(npm --version)" = 11.13.0
+          python3 -c 'import sys; assert sys.version_info[:3] == (3, 12, 3)'
+      - name: Check tracked source and lint contracts
+        run: |
+          npm run lint
+          npm run test:lint
+      - name: Build and verify the static export
+        run: |
+          npm run build
+          npm test
+          diff -qr -- dist build
