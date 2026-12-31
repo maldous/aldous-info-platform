@@ -41,6 +41,7 @@ Use HTTP rather than opening files directly: the search page loads its bundled e
 ## Architecture and languages
 
 See the [public source and interface map](docs/SOURCE_MAP.md) for named module/data boundaries, maintenance entrypoints and scoped verification.
+See the [documentation inventory and upkeep guide](docs/DOCUMENTATION.md) for reference audiences, source contracts and maintenance routing.
 
 This is a **buildless static web application**, not a hosted AI search service.
 `dist/` contains the editable, unminified application source.
